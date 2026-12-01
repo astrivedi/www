@@ -83,13 +83,13 @@ PAPERS.each do |p|
   end
 end
 def resources(p)
-  %w[pdf arxiv doi code bibtex slides video dblp].map do |key|
+  %w[pdf html arxiv doi code bibtex slides video dblp].map do |key|
     href = p[key].to_s.strip
     next if href.empty?
     href = '/'+href unless href.start_with?('/','https://','http://')
     href = href.sub('/22025-neus','/2025-neus')
     next if href.start_with?('/') && (!File.file?(OUT+href) || File.zero?(OUT+href))
-    label = {'pdf'=>'Paper (PDF)','arxiv'=>(href.include?('arxiv.org') ? 'arXiv' : 'Proceedings'),'doi'=>'Publisher','code'=>'Code','bibtex'=>'BibTeX','slides'=>'Slides','video'=>'Video','dblp'=>'DBLP'}[key]
+    label = {'pdf'=>'Paper (PDF)','html'=>'Paper (HTML)','arxiv'=>(href.include?('arxiv.org') ? 'arXiv' : 'Proceedings'),'doi'=>'Publisher','code'=>'Code','bibtex'=>'BibTeX','slides'=>'Slides','video'=>'Video','dblp'=>'DBLP'}[key]
     "<a href=\"#{esc(href)}\">#{label}</a>"
   end.compact.join(' <span aria-hidden="true">·</span> ')
 end

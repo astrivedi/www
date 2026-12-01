@@ -1,3 +1,9 @@
+- date: "Nov 30, 2026"
+  datetime: "2026-11-30"
+  featured: true
+  summary: 'Our CONCUR 2026 paper <a href="/papers/2026-concur-asymmetric-discounting/">Asymmetrically Discounted Stochastic Games</a> is now available in HTML.'
+  text: 'An <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/html/LIPIcs.CONCUR.2026.14/LIPIcs.CONCUR.2026.14.html">HTML version</a> of our paper <a href="/papers/2026-concur-asymmetric-discounting/">Asymmetrically Discounted Stochastic Games</a> is now publicly available. Authors: Sarvin Bahmani, Soumyajit Paul, Sven Schewe, Shadi Tasdighi Kalat, and Ashutosh Trivedi. Published in CONCUR 2026, LIPIcs, Volume 391, Article 14, pp. 14:1–14:22. <a href="https://doi.org/10.4230/LIPIcs.CONCUR.2026.14">Publisher record</a>.'
+
 - date: "Nov 12, 2026"
   datetime: "2026-11-12"
   featured: true
