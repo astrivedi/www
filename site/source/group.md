@@ -4,34 +4,21 @@ title: People
 permalink: /students/
 ---
 
-Our group studies the theoretical foundations and practical applications of trustworthy artificial intelligence. We emphasize mathematical rigor, clear reasoning, and problems motivated by consequential real-world systems, including cyber-physical systems and software used in legal and societal decision-making.
-
 We are part of the [Programming Languages and Verification (CUPLV)](https://plv.colorado.edu/) group at CU Boulder.
 
 ## Current group members
 
-### Research collaborators
-
-- John Komp
-
 ### PhD students
 
-- David Baines (since Fall 2022) — Reinforcement learning for finance
 - Alireza Nadali (since Fall 2022) — Transfer learning for control
 - Amin Falah (since Spring 2023) — Reinforcement learning for continuous-time MDPs
 - Lekai Chen (since Fall 2023; co-advised with Alvaro Velasquez) — Large language models and formal languages
 
-## How we work
-
-Our research is shaped by regular technical discussions, careful reading and writing, and a strong emphasis on foundational understanding. Group members are encouraged to develop intellectual independence while engaging deeply and constructively with one another’s work.
-
-Most of our projects combine theoretical ideas with systems-oriented thinking. We value precise problem formulation, clear exposition, and thoughtful feedback. Our broader goal is to help researchers develop the technical depth, independence, and judgment needed to pursue important long-term research questions.
-
 ## Join the group
 
-I welcome inquiries from prospective PhD students and postdoctoral researchers interested in formal methods, reinforcement learning, cyber-physical systems, and AI accountability. Strong theoretical foundations and curiosity about real-world impact are particularly valuable.
+I welcome inquiries from prospective PhD students and postdoctoral researchers interested in formal methods, reinforcement learning, cyber-physical systems, or AI accountability.
 
-If you are interested in joining the group, please [send me a concise email](mailto:ashutosh.trivedi@colorado.edu) describing your background, research interests, and how they connect with our work. Prospective PhD students should also consult the [CU Boulder Computer Science graduate admissions page](https://www.colorado.edu/cs/admissions/graduate).
+[Send me a short email](mailto:ashutosh.trivedi@colorado.edu) about your background and a question you would like to work on with us. If one of our papers prompted the question, I’d be interested to hear which one and why. Prospective PhD students should also see [CU Boulder’s graduate admissions information](https://www.colorado.edu/cs/admissions/graduate).
 
 <section aria-labelledby="group-life" class="group-gallery">
 <span id="group-dinners" aria-hidden="true"></span>

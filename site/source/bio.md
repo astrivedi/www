@@ -8,17 +8,13 @@ permalink: /bio/
 
 <p>
 Ashutosh Trivedi is an Associate Professor of Computer Science at the University of Colorado
-Boulder and a Royal Society Wolfson Visiting Fellow at the University of Liverpool. His
-research lies at the intersection of formal methods, control theory, and machine learning,
-with a focus on bridging the gap between machine learning and responsible system design.
+Boulder and a Royal Society Wolfson Visiting Fellow at the University of Liverpool.
 </p>
 
 <p>
-He develops mathematically grounded techniques to ensure that AI-enabled systems behave
-safely, fairly, and accountably, even as they learn, adapt, and operate in the real world.
-His work spans reinforcement learning, cyber-physical systems, and legal-critical software,
-using logic, automata theory, and formal specification to bring clarity and verifiability
-to AI behavior.
+He studies reinforcement learning, formal verification, and software testing.
+His work with collaborators includes algorithms for learning from goals expressed in temporal logic,
+methods for verifying dynamical systems, and tests that uncovered missing eligibility checks in tax software.
 </p>
 
 <p>

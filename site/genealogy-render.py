@@ -64,40 +64,33 @@ def main():
     rows, options = [], []
     for n in sorted(nodes.values(), key=lambda n: n['name'].casefold()):
         options.append(f'<option value="{esc(n["name"], quote=True)}"></option>')
-        advisors = ', '.join(f'<a href="#record-{a}">{esc(nodes[a]["name"])}</a>' for a in n['advisors']) or 'No advisor recorded in MGP'
+        advisors = ', '.join(f'<a href="#record-{a}">{esc(nodes[a]["name"])}</a>' for a in n['advisors']) or 'Not recorded'
         other = n.get('other_advisors', [])
         if other:
             advisors += ', ' + ', '.join(f'<a href="{esc(a["url"], quote=True)}">{esc(a["name"])}</a> (co-advisor)' for a in other)
         biography = f'<br/><a href="{esc(n["wikipedia"], quote=True)}">Wikipedia</a>' if n.get('wikipedia') else ''
-        local = '<br/><small>Local alumni record</small>' if n['id'].startswith('local-') else ''
+        local = '<br/><small>CU Boulder alumni</small>' if n['id'].startswith('local-') else ''
         rows.append(f'<tr id="record-{n["id"]}"><th scope="row"><a href="{n["url"]}">{esc(n["name"])}</a>{biography}{local}</th><td>{esc(n["degree"]) or "Not recorded"}</td><td>{advisors}</td></tr>')
     graduate_list = ''.join(f'<li><a href="#record-{n["id"]}" data-person="{n["id"]}">{esc(n["name"])}</a><span>{esc(n["degree"])}</span></li>' for n in graduates)
-    biography_count = sum(bool(n.get('wikipedia')) for n in nodes.values())
     connections = sum(len(n['advisors']) for n in nodes.values())
-    oldest = min(n['retrieved'] for n in nodes.values())
-    newest = max(n['retrieved'] for n in nodes.values())
-    dates = oldest if oldest == newest else f'{oldest}–{newest}'
     embedded_data = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     content = f'''<p class="back"><a href="/students/">People</a> / Academic genealogy</p>
 <h1>Academic genealogy</h1>
-<p>From earlier generations of scholars to my Ph.D. at Warwick and the students I have supervised. Every recorded branch of my advisor ancestry is included; shared ancestors appear once.</p>
-<p class="genealogy-meta">{len(nodes)} people · {connections} connections · {len(graduates)} PhD graduates · {biography_count} Wikipedia links<br/>Records retrieved {dates}</p>
+<p>I completed my PhD at the University of Warwick in 2009 under the supervision of Marcin Jurdziński. This tree traces his academic lineage and includes the students I’ve advised or co-advised through their PhDs.</p>
 <section id="genealogy" aria-label="Explore academic ancestry">
 <div class="genealogy-controls" hidden>
 <form id="genealogy-search"><label for="ancestor-search">Find a person</label><div class="genealogy-search-row"><input id="ancestor-search" list="ancestor-names" type="search" autocomplete="off" placeholder="Name"/><datalist id="ancestor-names">{''.join(options)}</datalist><button type="submit">Find</button></div></form>
-<div class="genealogy-buttons"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="fit-graph">Whole graph</button><button type="button" id="focus-root">Start with me</button><button type="button" id="clear-path">Clear highlight</button><button type="button" id="expand-graph">Full screen</button></div>
+<div class="genealogy-buttons"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="fit-graph">View all</button><button type="button" id="focus-root">Center on me</button><button type="button" id="clear-path">Clear highlight</button><button type="button" id="expand-graph">Full screen</button></div>
 </div>
-<p class="genealogy-help">Ancestors above me; PhD graduates below, shaded green. Arrows point from advisor to student. <span class="interactive-help" hidden>Drag to pan; use +/− or pinch to zoom. Click a person to highlight their connections and open Wikipedia in a new tab, when available. Arrow keys pan the focused graph.</span></p>
+<p class="genealogy-help">Arrows run from advisor to student. My PhD graduates appear in green. <span class="interactive-help" hidden>Select a name to highlight its connections and open the person’s Wikipedia biography in a new tab, if available.</span></p>
 <div class="genealogy-stage">{svg}<div class="genealogy-overview" hidden><span>Overview</span><svg id="ancestry-overview" aria-label="Ancestry overview"></svg></div></div>
-<p id="genealogy-selection" aria-live="polite">Select a name to explore its connections.</p>
+<p id="genealogy-selection" aria-live="polite"></p>
 </section>
-<p class="genealogy-downloads">Download the complete graph: <a href="/assets/genealogy/ancestry.svg" download>SVG</a> · <a href="/assets/genealogy/ancestry.pdf" download>PDF</a> · <a href="/assets/genealogy/data.json" download>Source data</a></p>
-<section aria-labelledby="phd-graduates"><h2 id="phd-graduates">PhD graduates</h2><p class="genealogy-help">Select a graduate to see their connection in the graph.</p><ul class="genealogy-graduates">{graduate_list}</ul></section>
-<details id="genealogy-text-view"><summary>People and advisor relationships — text view</summary><div class="genealogy-table"><table><thead><tr><th scope="col">Person / links</th><th scope="col">Degree</th><th scope="col">Advisors</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></details>
-<h2>About these records</h2>
-<p>Source: the <a href="https://www.mathgenealogy.org/id.php?id=136067">Mathematics Genealogy Project</a>. This is the complete recorded advisor ancestry reachable from my entry, not a claim that the historical record is complete. Earlier relationships can reflect mentorship rather than modern doctoral supervision. Degree descriptions follow MGP; blank fields and missing advisors have not been inferred.</p>
-<p>Graduate branches show my supervision. Other advisors recorded by MGP are named in the selected person's details and text view; their ancestries are outside this graph. Mateo Perez and Shadi Tasdighi-Kalat are included from my <a href="/students/#phd-alumni">local alumni records</a>, rather than MGP.</p>
-<p>English Wikipedia links are matched through <a href="https://www.wikidata.org/wiki/Property:P549">Wikidata's Mathematics Genealogy IDs</a>, checked {wikipedia['retrieved']}. No link is inferred from a name alone. Linked biographies provide context; MGP remains the source for the recorded ancestry.</p>
+<p class="genealogy-downloads"><a href="/assets/genealogy/ancestry.svg" download>SVG</a> · <a href="/assets/genealogy/ancestry.pdf" download>PDF</a> · <a href="/assets/genealogy/data.json" download>Data (JSON)</a></p>
+<section aria-labelledby="phd-graduates"><h2 id="phd-graduates">PhD graduates</h2><ul class="genealogy-graduates">{graduate_list}</ul></section>
+<details id="genealogy-text-view"><summary>Table of degrees and advisors</summary><div class="genealogy-table"><table><thead><tr><th scope="col">Name</th><th scope="col">Degree</th><th scope="col">Advisors</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></details>
+<h2>Sources</h2>
+<p>The tree draws on the <a href="https://www.mathgenealogy.org/id.php?id=136067">Mathematics Genealogy Project</a> and my <a href="/students/#phd-alumni">alumni list</a>, which adds Mateo Perez and Shadi Tasdighi-Kalat. Some early links represent mentorship. The table lists co-advisors where known.</p>
 <script id="genealogy-data" type="application/json">{embedded_data}</script>'''
     (SOURCE / 'page.html').write_text(content)
     print(f'Rendered {len(nodes)} people and {connections} connections.')

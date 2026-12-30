@@ -128,10 +128,20 @@ home = <<~HTML
 <section class="intro" aria-labelledby="name">
 <img src="/images/ashutosh-trivedi.jpg?v=#{Digest::SHA256.file(File.join(SRC, 'assets/img/ashutosh.jpeg')).hexdigest[0, 12]}" width="280" height="280" alt="Portrait of Ashutosh Trivedi" fetchpriority="high">
 <div><h1 id="name">Ashutosh Trivedi</h1><p class="affiliation">Associate Professor of Computer Science<br>University of Colorado Boulder</p>
-<p class="research-lead">I develop mathematical foundations and tools for trustworthy AI systems that learn and make decisions under uncertainty while satisfying formal guarantees.</p>
-<p>My research brings together reinforcement learning, formal verification, and symbolic reasoning, with applications to safety-critical control and accountable software.</p>
-<p class="profile-links intro-actions"><a href="/research/">Explore research</a> · <a href="/students/#join-the-group">Prospective students</a></p>
+<p class="research-lead">I develop formal methods for learning and decision-making under uncertainty. My goal is to build AI agents whose decisions we can verify against explicit safety, fairness, and regulatory requirements.</p>
+<p>My research draws on reinforcement learning, automata theory, and stochastic games. I am particularly interested in combining the reasoning capabilities of language models with automated theorem proving, and in establishing which guarantees autonomous systems retain as they adapt to new conditions.</p>
+<p class="profile-links intro-actions"><a href="/research/">Research</a> · <a href="#collaborations">Collaborations</a> · <a href="/students/#join-the-group">Prospective students</a></p>
 <p class="profile-links"><a href="/cv/">CV</a> · <a href="#{LINKS['scholar']}">Google Scholar</a> · <a href="#{LINKS['github']}" aria-label="GitHub — CUPLV research group">GitHub</a> · <a href="https://www.colorado.edu/cs/">CU Boulder</a> · <a href="/genealogy/">Academic genealogy</a> · <a href="mailto:ashutosh.trivedi@colorado.edu">Email</a></p></div>
+</section>
+<section aria-labelledby="collaborations">
+<h2 id="collaborations">Research Directions and Collaborations</h2>
+<p>I welcome collaborations with researchers, engineers, and policy experts in industry and government. Here are three problems I’d like to pursue together.</p>
+<ul>
+<li><strong>Verifiable AI agents.</strong> How can we enforce limits on an agent’s authority when it plans and acts over many steps? I want to develop methods that check a proposed action against both the rules governing the task and the agent’s prior decisions.</li>
+<li><strong>Neurosymbolic reasoning.</strong> Can a language model explain a decision in terms that a domain expert can review and a proof checker can verify? One application is determining whether an eligibility decision follows from the relevant regulations and the facts of a case.</li>
+<li><strong>Assurance of autonomous systems.</strong> Which safety guarantees carry over when a controller trained in simulation operates in the physical world? I’m interested in using cardiac digital twins to study how differences between patients affect the safety of adaptive pacing strategies.</li>
+</ul>
+<p>If you’re working on a related problem, <a href="mailto:ashutosh.trivedi@colorado.edu">email me</a> with a brief description of the system and the behavior you need to verify.</p>
 </section>
 <section aria-labelledby="news"><h2 id="news">Recent News</h2>#{news_rows(NEWS.select { |item| item['featured'] }.first(4), compact: true)}<p class="more"><a href="/news/">All news</a></p></section>
 <section aria-labelledby="selected"><h2 id="selected">Selected Contributions</h2><ol class="home-contributions" role="list">#{selected.map{|slug| contribution(PAPERS.find{|p| p['slug']==slug})}.join}</ol><p class="more"><a href="/research/#selected-contributions">More research contributions</a> · <a href="/publications/">All publications</a></p></section>
@@ -171,16 +181,15 @@ end
 research = <<~HTML
 <div class="research-page">
 <h1>Research</h1>
-<p class="research-vision"><strong>How can we build learning-enabled systems whose behavior can be specified, verified, and trusted?</strong></p>
-<p>My research brings together formal methods, reinforcement learning, and software analysis. I develop mathematical foundations, algorithms, and tools for reasoning about intelligent systems operating under uncertainty, particularly when their decisions have safety, legal, or societal consequences.</p>
-<p>My work is organized around three connected goals: extending the foundations of sequential decision-making, providing formal guarantees for learning-enabled systems, and making consequential AI-driven software auditable and explainable.</p>
-<p class="research-summary"><strong>Foundations · Guarantees · Accountability</strong></p>
+<p class="research-vision"><strong>I study how formal specifications can guide the design of learning algorithms and the verification of autonomous systems.</strong></p>
+<p>My current interests include verifying the actions of AI agents over extended interactions, combining language models with symbolic reasoning, and establishing safety guarantees for adaptive controllers.</p>
+<p class="research-summary"><a href="#formal-foundations">Reinforcement learning</a> · <a href="#verified-learning-control">Control</a> · <a href="#auditable-ai-software">Software testing and explanation</a></p>
 
 <section class="research-program" aria-labelledby="formal-foundations">
 <span id="formal-methods" aria-hidden="true"></span><span id="reinforcement-learning" aria-hidden="true"></span>
-<h2 id="formal-foundations">Foundations of Learning and Decision-Making</h2>
-<figure class="research-figure theme-photo theme-path"><img src="/assets/img/research/learning-paths.jpg" width="1200" height="803" alt="A forest path dividing into two routes." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/two-roads-between-trees-u0vgcIOQG08">Jens Lelie / Unsplash</a></figcaption></figure>
-<p>I use formal methods to develop foundations for reinforcement learning and sequential decision-making, including stochastic games and agents with differing time preferences. This work extends beyond finite-state, episodic settings to richer temporal objectives, recursive environments, and continuous-time physical systems.</p>
+<h2 id="formal-foundations">Reinforcement Learning and Stochastic Games</h2>
+<figure class="research-figure"><a href="/assets/img/research/regular-rl-tangram.png"><img src="/assets/img/research/regular-rl-tangram.png" width="976" height="450" alt="Six colored tiles around a gray X-shaped target, alongside their arrangement covering the target." loading="lazy" decoding="async"></a><figcaption>Modified tangram from <em>Regular Reinforcement Learning</em>. <a href="/assets/papers/2024-cav-regular-rl.pdf#page=18">Fig. 11 (PDF)</a></figcaption></figure>
+<p>I study reinforcement learning with temporal objectives, recursive decision processes, and stochastic games in which players value future outcomes differently. My collaborators and I have developed automata-based methods for learning policies that maximize the probability of satisfying a temporal specification.</p>
 <ul class="research-directions">
 <li>Reinforcement learning with temporal and omega-regular objectives</li>
 <li>Regular languages, automata, and reward machines</li>
@@ -194,8 +203,8 @@ research = <<~HTML
 <section class="research-program" aria-labelledby="verified-learning-control">
 <span id="medical-and-cyber-physical-systems" aria-hidden="true"></span>
 <h2 id="verified-learning-control">Verification for Learning and Control</h2>
-<figure class="research-figure theme-photo theme-bridge"><img src="/assets/img/research/verification-bridge.jpg" width="1200" height="1800" alt="Suspension bridge cables supporting a walkway at night." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/a-bridge-with-many-cables-YPam-j63i6U">Frank van Hulst / Unsplash</a></figcaption></figure>
-<p>Learning-enabled controllers must operate safely even when their environments are uncertain and their learned models are imperfect. I develop certificates, abstractions, and runtime mechanisms that connect formal verification with learning and control.</p>
+<figure class="research-figure"><a href="/assets/img/research/vehicle-trajectories.png"><img src="/assets/img/research/vehicle-trajectories.png" width="528" height="536" alt="Source and target vehicle trajectories through the same obstacle course." loading="lazy" decoding="async"></a><figcaption>Controller transfer from a three-dimensional to a five-dimensional vehicle model. <a href="/assets/papers/2025-neus-stochastic-neural-simulation.pdf#page=10">Fig. 2b (PDF)</a></figcaption></figure>
+<p>I develop methods for verifying long-term properties of dynamical systems and transferring correctness guarantees between controllers. A central challenge is to characterize how much a physical system can differ from its model while preserving a safety guarantee.</p>
 <ul class="research-directions">
 <li>Barrier, Lyapunov, and closure certificates</li>
 <li>Formal abstractions and simulation relations</li>
@@ -203,16 +212,16 @@ research = <<~HTML
 <li>Runtime monitoring and shielding for reinforcement learning</li>
 <li>Safety-critical applications, including medical devices and cardiac control</li>
 </ul>
-<p>Safe reinforcement learning for cardiac pacing, including the use of cardiac digital twins to evaluate pacing strategies, is an active research direction.</p>
+<p>In cardiac pacing, I am interested in using digital twins to evaluate how well learned control policies generalize across patients.</p>
 #{representative_work(%w[2025-neus-stochastic-neural-simulation 2024-hscc-closure-certificates])}
 </section>
 
 <section class="research-program" aria-labelledby="auditable-ai-software">
 <span id="trustworthy-ai" aria-hidden="true"></span>
-<h2 id="auditable-ai-software">Accountable AI and Software</h2>
-<figure class="research-figure theme-photo theme-prism"><img src="/assets/img/research/accountability-prism.jpg" width="1200" height="1200" alt="A glass prism revealing a rainbow spectrum in sunlight." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/a-prism-refracts-light-into-a-rainbow-spectrum-a18lCneoV4E">Artem / Unsplash</a></figcaption></figure>
-<p>When software affects legal, financial, medical, or social outcomes, failures must be detectable and decisions must be open to scrutiny. I develop formal and data-driven methods for testing, explaining, and improving AI-driven software when complete specifications are unavailable.</p>
-<p>This program also studies how learning and large language models can be combined with logic, automata, program analysis, and symbolic solvers to produce reasoning that is structured and auditable rather than merely plausible.</p>
+<h2 id="auditable-ai-software">Software Testing, Fairness, and Explanation</h2>
+<figure class="research-figure"><a href="/assets/img/research/hitori-stages.png"><img src="/assets/img/research/hitori-stages.png" width="676" height="552" alt="Four Hitori grids highlighting deductions and a connectivity constraint." loading="lazy" decoding="async"></a><figcaption>Stages of a Hitori proof combining logical deductions and visual explanations. <a href="/assets/papers/2025-arxiv-hitori.pdf#page=2">Fig. 2 (PDF)</a></figcaption></figure>
+<p>I study how to translate legal requirements into tests for automated decision systems. In collaboration with tax and legal experts, we identified missing eligibility checks in tax preparation software. My current interests include auditing the effects of policy changes on individual decisions.</p>
+<p>My work on neurosymbolic reasoning combines language models and automated deduction to explain sequences of decisions. I am interested in producing explanations that domain experts can review and formal tools can independently verify.</p>
 <ul class="research-directions">
 <li>Fairness testing and discrimination discovery</li>
 <li>Metamorphic and relational testing</li>
@@ -227,23 +236,23 @@ research = <<~HTML
 <h2 id="selected-contributions">Selected Contributions</h2>
 <ol class="contribution-list" role="list">
 <li><h3>#{research_link('2024-cav-regular-rl')}</h3>
-<p>A symbolic framework for reinforcement learning that represents sets of states with regular languages and transitions with rational transductions.</p>
+<p>We use regular languages to describe sets of states and rational transductions to describe how actions transform those sets.</p>
 <p class="research-citation">#{research_venue('2024-cav-regular-rl')}</p></li>
 <li><h3>#{research_link('2022-neurips-rrl')}</h3>
-<p>Foundations for learning in recursive decision processes whose executions can have an unbounded call structure.</p>
+<p>We developed Recursive Q-learning and established convergence guarantees for several classes of recursive Markov decision processes.</p>
 <p class="research-citation">#{research_venue('2022-neurips-rrl')}</p></li>
 <li><h3>#{research_link('2024-hscc-closure-certificates', 'Certificates for Learning-Enabled Control')}</h3>
-<p>Certificate-based methods for reasoning about continuous and stochastic dynamical systems.</p>
+<p>We developed closure certificates for verifying temporal properties and simulation relations for transferring guarantees between stochastic systems.</p>
 <p class="research-citation">#{research_link('2024-hscc-closure-certificates')} (#{esc(venue(research_paper('2024-hscc-closure-certificates')))}) · #{research_link('2025-neus-stochastic-neural-simulation')} (#{esc(venue(research_paper('2025-neus-stochastic-neural-simulation')))})</p></li>
-<li><h3>#{research_link('2023-icse-seis-tax-prep', 'Testing Consequential Software')}</h3>
-<p>Methods for detecting systematic failures and discrimination when a complete behavioral specification is unavailable.</p>
+<li><h3>#{research_link('2023-icse-seis-tax-prep', 'Testing Tax Software and Machine Learning Models')}</h3>
+<p>We compare related tax returns to catch errors in eligibility rules and use extreme value theory to estimate how badly a model can disadvantage an individual.</p>
 <p class="research-citation">#{research_link('2023-icse-seis-tax-prep', 'Tax preparation software')} (#{esc(venue(research_paper('2023-icse-seis-tax-prep')))}) · #{research_link('2025-icse-fairness-evt')} (#{esc(venue(research_paper('2025-icse-fairness-evt')))})</p></li>
 </ol>
 </section>
 <p class="research-all"><a href="/publications/">View all publications <span aria-hidden="true">→</span></a></p>
 </div>
 HTML
-page('/research/','Research','Ashutosh Trivedi’s research on foundations of learning and decision-making, verification for learning and control, and accountable AI and software.',research)
+page('/research/','Research','Ashutosh Trivedi’s research on reinforcement learning, stochastic games, control, fairness, and software testing.',research)
 all_publications = (PAPERS + JSON.parse(File.read(File.join(SRC, '_data/dblp-publications.json')))).sort_by { |p| [-p['year'], p['title']] }
 years=all_publications.map{|p|p['year']}.uniq
 pubs='<h1>Publications</h1><p>Browse papers and preprints by topic, title, or author. See also <a href="'+LINKS['scholar']+'">Google Scholar</a>, <a href="'+LINKS['dblp']+'">DBLP</a>, and my <a href="/cv/">CV</a>.</p>'
@@ -264,7 +273,7 @@ all_publications.each do |p|
   body='<p class="back"><a href="/publications/">Publications</a></p><h1>'+esc(p['title'])+'</h1><p>'+esc(p['authors'].join(', '))+'.</p><p><em>'+esc(venue(p))+'</em></p>'
   body+='<p>'+esc(p['award'])+'</p>' if p['award']
   body+='<p class="resources">'+resources(p)+'</p>'
-  body+='<section class="paper-overview" aria-labelledby="overview"><h2 id="overview">The idea in brief</h2><p>'+esc(p['plain_summary'])+'</p></section>' if p['plain_summary']
+  body+='<section class="paper-overview" aria-labelledby="overview"><h2 id="overview">Contribution</h2><p>'+esc(p['plain_summary'])+'</p></section>' if p['plain_summary']
   if p['abstract'].to_s.strip.empty?
     body+='<p>The abstract is not available here yet. Please see the linked publication record.</p>'
   else
@@ -274,7 +283,7 @@ all_publications.each do |p|
   page('/papers/'+p['slug']+'/',p['title'],p['title']+'. '+p['authors'].join(', ')+'. '+venue(p)+'.',body,extra)
 end
 students=source_body('group.md')
-page('/genealogy/','Academic genealogy','Explore the complete recorded academic ancestry of Ashutosh Trivedi, with advisor paths, searchable names, and a downloadable genealogy poster.',File.read(File.join(ROOT, 'genealogy/page.html')), '<link rel="stylesheet" href="/assets/genealogy.css"><script type="module" src="/assets/genealogy.mjs"></script>')
+page('/genealogy/','Academic genealogy','Ashutosh Trivedi’s academic lineage through Marcin Jurdziński at Warwick and the PhD students he has advised.',File.read(File.join(ROOT, 'genealogy/page.html')), '<link rel="stylesheet" href="/assets/genealogy.css"><script type="module" src="/assets/genealogy.mjs"></script>')
 page('/students/','People','Students, postdoctoral researchers, and alumni working with Ashutosh Trivedi in the CUPLV group at CU Boulder.','<h1>People</h1>'+students)
 teaching=source_body('teaching.md')
 page('/teaching/','Teaching','Courses taught by Ashutosh Trivedi at CU Boulder and IIT Bombay, including theory of computation, reinforcement learning, and cyber-physical systems.','<h1>Teaching</h1>'+teaching)

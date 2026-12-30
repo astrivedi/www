@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Ashutosh Trivedi</title>
-<meta name="description" content="Ashutosh Trivedi’s research on foundations of learning and decision-making, verification for learning and control, and accountable AI and software.">
+<meta name="description" content="Ashutosh Trivedi’s research on reinforcement learning, stochastic games, control, fairness, and software testing.">
 <link rel="canonical" href="https://ashutoshtrivedi.com/research/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research | Ashutosh Trivedi">
-<meta property="og:description" content="Ashutosh Trivedi’s research on foundations of learning and decision-making, verification for learning and control, and accountable AI and software.">
+<meta property="og:description" content="Ashutosh Trivedi’s research on reinforcement learning, stochastic games, control, fairness, and software testing.">
 <meta property="og:url" content="https://ashutoshtrivedi.com/research/">
 <meta property="og:site_name" content="Ashutosh Trivedi">
 <script src="/assets/theme.js?v=cddf6f69daec"></script>
@@ -27,16 +27,15 @@
 <a href="/cv/">CV</a></nav><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button></header>
 <main id="main"><div class="research-page">
 <h1>Research</h1>
-<p class="research-vision"><strong>How can we build learning-enabled systems whose behavior can be specified, verified, and trusted?</strong></p>
-<p>My research brings together formal methods, reinforcement learning, and software analysis. I develop mathematical foundations, algorithms, and tools for reasoning about intelligent systems operating under uncertainty, particularly when their decisions have safety, legal, or societal consequences.</p>
-<p>My work is organized around three connected goals: extending the foundations of sequential decision-making, providing formal guarantees for learning-enabled systems, and making consequential AI-driven software auditable and explainable.</p>
-<p class="research-summary"><strong>Foundations · Guarantees · Accountability</strong></p>
+<p class="research-vision"><strong>I study how formal specifications can guide the design of learning algorithms and the verification of autonomous systems.</strong></p>
+<p>My current interests include verifying the actions of AI agents over extended interactions, combining language models with symbolic reasoning, and establishing safety guarantees for adaptive controllers.</p>
+<p class="research-summary"><a href="#formal-foundations">Reinforcement learning</a> · <a href="#verified-learning-control">Control</a> · <a href="#auditable-ai-software">Software testing and explanation</a></p>
 
 <section class="research-program" aria-labelledby="formal-foundations">
 <span id="formal-methods" aria-hidden="true"></span><span id="reinforcement-learning" aria-hidden="true"></span>
-<h2 id="formal-foundations">Foundations of Learning and Decision-Making</h2>
-<figure class="research-figure theme-photo theme-path"><img src="/assets/img/research/learning-paths.jpg" width="1200" height="803" alt="A forest path dividing into two routes." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/two-roads-between-trees-u0vgcIOQG08">Jens Lelie / Unsplash</a></figcaption></figure>
-<p>I use formal methods to develop foundations for reinforcement learning and sequential decision-making, including stochastic games and agents with differing time preferences. This work extends beyond finite-state, episodic settings to richer temporal objectives, recursive environments, and continuous-time physical systems.</p>
+<h2 id="formal-foundations">Reinforcement Learning and Stochastic Games</h2>
+<figure class="research-figure"><a href="/assets/img/research/regular-rl-tangram.png"><img src="/assets/img/research/regular-rl-tangram.png" width="976" height="450" alt="Six colored tiles around a gray X-shaped target, alongside their arrangement covering the target." loading="lazy" decoding="async"></a><figcaption>Modified tangram from <em>Regular Reinforcement Learning</em>. <a href="/assets/papers/2024-cav-regular-rl.pdf#page=18">Fig. 11 (PDF)</a></figcaption></figure>
+<p>I study reinforcement learning with temporal objectives, recursive decision processes, and stochastic games in which players value future outcomes differently. My collaborators and I have developed automata-based methods for learning policies that maximize the probability of satisfying a temporal specification.</p>
 <ul class="research-directions">
 <li>Reinforcement learning with temporal and omega-regular objectives</li>
 <li>Regular languages, automata, and reward machines</li>
@@ -50,8 +49,8 @@
 <section class="research-program" aria-labelledby="verified-learning-control">
 <span id="medical-and-cyber-physical-systems" aria-hidden="true"></span>
 <h2 id="verified-learning-control">Verification for Learning and Control</h2>
-<figure class="research-figure theme-photo theme-bridge"><img src="/assets/img/research/verification-bridge.jpg" width="1200" height="1800" alt="Suspension bridge cables supporting a walkway at night." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/a-bridge-with-many-cables-YPam-j63i6U">Frank van Hulst / Unsplash</a></figcaption></figure>
-<p>Learning-enabled controllers must operate safely even when their environments are uncertain and their learned models are imperfect. I develop certificates, abstractions, and runtime mechanisms that connect formal verification with learning and control.</p>
+<figure class="research-figure"><a href="/assets/img/research/vehicle-trajectories.png"><img src="/assets/img/research/vehicle-trajectories.png" width="528" height="536" alt="Source and target vehicle trajectories through the same obstacle course." loading="lazy" decoding="async"></a><figcaption>Controller transfer from a three-dimensional to a five-dimensional vehicle model. <a href="/assets/papers/2025-neus-stochastic-neural-simulation.pdf#page=10">Fig. 2b (PDF)</a></figcaption></figure>
+<p>I develop methods for verifying long-term properties of dynamical systems and transferring correctness guarantees between controllers. A central challenge is to characterize how much a physical system can differ from its model while preserving a safety guarantee.</p>
 <ul class="research-directions">
 <li>Barrier, Lyapunov, and closure certificates</li>
 <li>Formal abstractions and simulation relations</li>
@@ -59,16 +58,16 @@
 <li>Runtime monitoring and shielding for reinforcement learning</li>
 <li>Safety-critical applications, including medical devices and cardiac control</li>
 </ul>
-<p>Safe reinforcement learning for cardiac pacing, including the use of cardiac digital twins to evaluate pacing strategies, is an active research direction.</p>
+<p>In cardiac pacing, I am interested in using digital twins to evaluate how well learned control policies generalize across patients.</p>
 <p class="representative-label"><strong>Representative work:</strong></p><ul class="representative-work" role="list"><li><a href="/papers/2025-neus-stochastic-neural-simulation/">Stochastic Neural Simulation Relations for Control Transfer</a> <span class="research-citation">— <span class="research-venue">NeuS, 2025</span> · DARPA Disruptive Idea Award</span></li><li><a href="/papers/2024-hscc-closure-certificates/">Closure Certificates</a> <span class="research-citation">— <span class="research-venue">HSCC 2024</span></span></li></ul>
 </section>
 
 <section class="research-program" aria-labelledby="auditable-ai-software">
 <span id="trustworthy-ai" aria-hidden="true"></span>
-<h2 id="auditable-ai-software">Accountable AI and Software</h2>
-<figure class="research-figure theme-photo theme-prism"><img src="/assets/img/research/accountability-prism.jpg" width="1200" height="1200" alt="A glass prism revealing a rainbow spectrum in sunlight." loading="lazy" decoding="async"><figcaption>Photo by <a href="https://unsplash.com/photos/a-prism-refracts-light-into-a-rainbow-spectrum-a18lCneoV4E">Artem / Unsplash</a></figcaption></figure>
-<p>When software affects legal, financial, medical, or social outcomes, failures must be detectable and decisions must be open to scrutiny. I develop formal and data-driven methods for testing, explaining, and improving AI-driven software when complete specifications are unavailable.</p>
-<p>This program also studies how learning and large language models can be combined with logic, automata, program analysis, and symbolic solvers to produce reasoning that is structured and auditable rather than merely plausible.</p>
+<h2 id="auditable-ai-software">Software Testing, Fairness, and Explanation</h2>
+<figure class="research-figure"><a href="/assets/img/research/hitori-stages.png"><img src="/assets/img/research/hitori-stages.png" width="676" height="552" alt="Four Hitori grids highlighting deductions and a connectivity constraint." loading="lazy" decoding="async"></a><figcaption>Stages of a Hitori proof combining logical deductions and visual explanations. <a href="/assets/papers/2025-arxiv-hitori.pdf#page=2">Fig. 2 (PDF)</a></figcaption></figure>
+<p>I study how to translate legal requirements into tests for automated decision systems. In collaboration with tax and legal experts, we identified missing eligibility checks in tax preparation software. My current interests include auditing the effects of policy changes on individual decisions.</p>
+<p>My work on neurosymbolic reasoning combines language models and automated deduction to explain sequences of decisions. I am interested in producing explanations that domain experts can review and formal tools can independently verify.</p>
 <ul class="research-directions">
 <li>Fairness testing and discrimination discovery</li>
 <li>Metamorphic and relational testing</li>
@@ -83,16 +82,16 @@
 <h2 id="selected-contributions">Selected Contributions</h2>
 <ol class="contribution-list" role="list">
 <li><h3><a href="/papers/2024-cav-regular-rl/">Regular Reinforcement Learning</a></h3>
-<p>A symbolic framework for reinforcement learning that represents sets of states with regular languages and transitions with rational transductions.</p>
+<p>We use regular languages to describe sets of states and rational transductions to describe how actions transform those sets.</p>
 <p class="research-citation"><span class="research-venue">CAV, 2024</span> · CAV Distinguished Paper Award</p></li>
 <li><h3><a href="/papers/2022-neurips-rrl/">Recursive Reinforcement Learning</a></h3>
-<p>Foundations for learning in recursive decision processes whose executions can have an unbounded call structure.</p>
+<p>We developed Recursive Q-learning and established convergence guarantees for several classes of recursive Markov decision processes.</p>
 <p class="research-citation"><span class="research-venue">NeurIPS, 2022</span></p></li>
 <li><h3><a href="/papers/2024-hscc-closure-certificates/">Certificates for Learning-Enabled Control</a></h3>
-<p>Certificate-based methods for reasoning about continuous and stochastic dynamical systems.</p>
+<p>We developed closure certificates for verifying temporal properties and simulation relations for transferring guarantees between stochastic systems.</p>
 <p class="research-citation"><a href="/papers/2024-hscc-closure-certificates/">Closure Certificates</a> (HSCC 2024) · <a href="/papers/2025-neus-stochastic-neural-simulation/">Stochastic Neural Simulation Relations for Control Transfer</a> (NeuS, 2025)</p></li>
-<li><h3><a href="/papers/2023-icse-seis-tax-prep/">Testing Consequential Software</a></h3>
-<p>Methods for detecting systematic failures and discrimination when a complete behavioral specification is unavailable.</p>
+<li><h3><a href="/papers/2023-icse-seis-tax-prep/">Testing Tax Software and Machine Learning Models</a></h3>
+<p>We compare related tax returns to catch errors in eligibility rules and use extreme value theory to estimate how badly a model can disadvantage an individual.</p>
 <p class="research-citation"><a href="/papers/2023-icse-seis-tax-prep/">Tax preparation software</a> (ICSE-SEIS 2023) · <a href="/papers/2025-icse-fairness-evt/">Fairness Testing through Extreme Value Theory</a> (ICSE, 2025)</p></li>
 </ol>
 </section>

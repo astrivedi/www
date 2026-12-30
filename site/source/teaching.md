@@ -4,7 +4,7 @@ title: Teaching
 permalink: /teaching/
 ---
 
-I teach reinforcement learning, theoretical computer science, and cyber-physical systems. Across these courses, we examine how algorithms work, which assumptions they rely on, and what can be proved about their behavior. Mathematical analysis, concrete examples, and implementation are all part of the process.
+I teach reinforcement learning, theoretical computer science, and cyber-physical systems at CU Boulder.
 
 ## Current and Recent Courses
 
@@ -12,28 +12,26 @@ I teach reinforcement learning, theoretical computer science, and cyber-physical
 
 **CSCI 4932 / CSCI 5932 / ROBO 5329 · Fall 2026**
 
-An upper-level undergraduate and graduate course on reinforcement learning with function approximation. Topics include multi-armed bandits, Monte Carlo and temporal-difference learning, deep Q-networks, policy-gradient methods, actor–critic algorithms, and proximal policy optimization. The course combines mathematical foundations with implementation and experimentation.
+An advanced undergraduate and graduate course on reinforcement learning with function approximation. Topics include multi-armed bandits, Monte Carlo and temporal-difference learning, deep Q-networks, policy gradients, actor–critic methods, and proximal policy optimization.
 
 ### Theory of Computation
 
 **CSCI 5444 · Fall 2025, Fall 2026**
 
-A mathematically rigorous introduction to automata theory, computability, and computational complexity. The course develops formal models of computation and examines both the capabilities and fundamental limitations of algorithms.
+A graduate course covering automata theory, formal languages, computability, and computational complexity.
 
 ## Online Teaching
 
 ### Theoretical Foundations of Reinforcement Learning
 
-The three-course [Foundations of Reinforcement Learning Specialization](https://www.coursera.org/specializations/foundations-reinforcement-learning), launched through CU Boulder and Coursera in June 2026, introduces reinforcement learning from a mathematical and conceptual perspective:
+CU Boulder and Coursera launched the [Foundations of Reinforcement Learning Specialization](https://www.coursera.org/specializations/foundations-reinforcement-learning) in June 2026. It includes three courses.
 
 1. **Foundations of Reinforcement Learning**  
-   Markov decision processes, value functions, Bellman equations, dynamic programming, and foundational learning methods.
+   Markov decision processes, value functions, Bellman equations, and dynamic programming.
 2. **Deep Reinforcement Learning**  
-   Function approximation, deep value-based methods, policy gradients, actor–critic algorithms, and modern deep-RL techniques.
+   Function approximation, deep value-based methods, policy gradients, and actor–critic algorithms.
 3. **Reward Programming**  
-   Reward design, temporal objectives, reward machines, specification of agent behavior, and the relationship between rewards and intended outcomes.
-
-The specialization is designed to make reinforcement learning accessible while preserving the mathematical structure needed to understand why its algorithms work.
+   Reward design, temporal specifications, reward machines, and alignment between rewards and behavioral objectives.
 
 ## Reinforcement Learning
 
@@ -61,13 +59,13 @@ An undergraduate introduction to formal languages, automata, computability, and 
 
 **CSCI 5454 · Fall 2017**
 
-A graduate course on the design and rigorous analysis of algorithms.
+Graduate students studied how to design algorithms and analyze their running time.
 
 ### Data Structures
 
 **CSCI 2270 · Spring 2019–2023**
 
-A core undergraduate course connecting the mathematical foundations of data structures with their practical implementation and analysis.
+Undergraduates implemented data structures and analyzed the cost of their operations.
 
 ## Cyber-Physical Systems
 

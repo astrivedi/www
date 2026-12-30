@@ -118,7 +118,7 @@ function init() {
       });
       detail.append('. ');
     }
-    const link = document.createElement('a'); link.href = record.url; link.textContent = record.source_label || 'MGP record';
+    const link = document.createElement('a'); link.href = record.url; link.textContent = record.id.startsWith('local-') ? 'Alumni list' : 'Mathematics Genealogy Project';
     detail.append(link);
     if (record.wikipedia) {
       const wiki = document.createElement('a'); wiki.href = record.wikipedia; wiki.textContent = 'Wikipedia';
@@ -167,14 +167,14 @@ function init() {
     const matches = data.nodes.filter(n => normalizeName(n.name).includes(query));
     const exact = matches.find(n => normalizeName(n.name) === query);
     if (query && (exact || matches.length === 1)) select((exact || matches[0]).id, true);
-    else detail.textContent = !query ? 'Enter a name to find an ancestor.' : matches.length ? `${matches.length} matches. Choose a full name from the suggestions.` : 'No matching person in this ancestry.';
+    else detail.textContent = !query ? 'Enter a name.' : matches.length ? `${matches.length} matches. Choose a full name from the suggestions.` : 'No matching name.';
   });
   document.getElementById('zoom-in').onclick = () => zoom(.7);
   document.getElementById('zoom-out').onclick = () => zoom(1 / .7);
   document.getElementById('fit-graph').onclick = fit;
   document.getElementById('focus-root').onclick = () => select(data.root, true);
   document.getElementById('clear-path').onclick = () => {
-    selected = null; highlight(null); detail.textContent = 'Select a name to explore its connections.';
+    selected = null; highlight(null); detail.textContent = '';
   };
   const expand = document.getElementById('expand-graph');
   expand.hidden = !container.requestFullscreen;
