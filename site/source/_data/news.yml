@@ -1,3 +1,18 @@
+- date: "Dec 2026"
+  featured: true
+  summary: 'TACAS accepted our paper <em>Distributional Safety Beyond the Boundary: Certified Verification and Synthesis</em> for presentation.'
+  text: 'TACAS accepted <em>Distributional Safety Beyond the Boundary: Certified Verification and Synthesis</em>, joint work with Abhimannyu Basu, Durgam Latha, Dion Reji, and S. Krishna. We show when a positive margin from the safety boundary permits finite proofs of distributional safety or infeasibility. Our tool Corral checks these proofs exactly.'
+
+- date: "Dec 2026"
+  featured: true
+  summary: 'ICSE 2027 accepted our paper <em>DALI: Validity-Aware Fairness Testing with Realistic Counterfactuals</em> for presentation.'
+  text: 'Our paper <em>DALI: Validity-Aware Fairness Testing with Realistic Counterfactuals</em>, with Saeid Tizpaz-Niari and Verya Monjezi, was accepted for presentation at ICSE 2027. DALI combines neural generation with causal constraints to produce realistic counterfactuals. Across four datasets, it reported a lower proportion of false positives than competing fairness tests.'
+
+- date: "Dec 2026"
+  featured: true
+  summary: 'Our paper <a href="https://aclanthology.org/2026.findings-emnlp.652.pdf">CEDAR: Automata as Verifiable Interfaces for Language-Guided Embodied Action</a> appeared in <em>Findings of EMNLP 2026</em>.'
+  text: 'Our paper <a href="https://aclanthology.org/2026.findings-emnlp.652.pdf">CEDAR: Automata as Verifiable Interfaces for Language-Guided Embodied Action</a>, with Lekai Chen and Alvaro Velasquez, appeared in <em>Findings of EMNLP 2026</em>. CEDAR translates natural-language instructions into automata that capture constraints on an agent’s actions and uses execution traces to correct errors.'
+
 - date: "Nov 30, 2026"
   datetime: "2026-11-30"
   featured: true
