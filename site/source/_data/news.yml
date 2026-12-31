@@ -1,5 +1,9 @@
 - date: "Dec 2026"
   featured: true
+  text: 'I am joining the editorial board of <a href="https://www.sciencedirect.com/journal/information-and-computation/"><em>Information and Computation</em></a>, a journal covering the theoretical foundations of computer science.'
+
+- date: "Dec 2026"
+  featured: true
   summary: 'TACAS accepted our paper <em>Distributional Safety Beyond the Boundary: Certified Verification and Synthesis</em> for presentation.'
   text: 'TACAS accepted <em>Distributional Safety Beyond the Boundary: Certified Verification and Synthesis</em>, joint work with Abhimannyu Basu, Durgam Latha, Dion Reji, and S. Krishna. We show when a positive margin from the safety boundary permits finite proofs of distributional safety or infeasibility. Our tool Corral checks these proofs exactly.'
 

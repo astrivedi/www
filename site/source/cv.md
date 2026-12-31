@@ -3,7 +3,7 @@ title: Curriculum Vitae
 permalink: /cv/
 ---
 
-[Download selected CV (PDF, 1 page)](/assets/AshutoshTrivedi_CV.pdf) · Updated October 2026
+[Download selected CV (PDF, 1 page)](/assets/AshutoshTrivedi_CV.pdf) · Updated December 2026
 
 ## Appointments and Education
 
@@ -12,6 +12,12 @@ permalink: /cv/
 - **University of Pennsylvania** — Postdoc, 2011–2012.
 - **University of Oxford** — Postdoc, 2009–2010.
 - **University of Warwick** — Ph.D. in Computer Science, 2009.
+
+## Editorial Service
+
+- **Editorial board member**, [*Information and Computation*](https://www.sciencedirect.com/journal/information-and-computation/) (January 2027–)
+- **Editorial board member**, *Information Processing Letters*
+- **Action editor**, *Transactions on Machine Learning Research*
 
 ## Selected Recognition
 

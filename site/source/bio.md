@@ -25,9 +25,12 @@ positions at IIT Bombay, the University of Pennsylvania, and the University of O
 
 <p>
 His research has been recognized with the NSF CAREER Award (2022), a Royal Society Wolfson
-Visiting Fellowship (2024), and best paper awards at CAV, HSCC, and SAS. He regularly serves
-on program committees for leading conferences in formal methods, AI, and cyber-physical
-systems, and is an editor of <em>Information Processing Letters</em> (Elsevier).
+Visiting Fellowship (2024), and best paper awards at CAV, HSCC, and SAS.
+</p>
+
+<p>
+He is an action editor for <em>Transactions on Machine Learning Research</em> and serves on the editorial board of <em>Information Processing Letters</em>. He is joining the editorial board of <a href="https://www.sciencedirect.com/journal/information-and-computation/"><em>Information and Computation</em></a>.
+He also serves on program committees in formal methods, AI, and cyber-physical systems.
 </p>
 
 <p>
